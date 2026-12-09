@@ -1,0 +1,11 @@
+{
+  "name": "aether",
+  "env": {
+    "preview": {}
+  },
+  "deploy": {
+    "install": "true",
+    "build": "python3 admin-dashboard/build_static.py",
+    "output_directory": "dist"
+  }
+}

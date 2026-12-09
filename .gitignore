@@ -1,3 +1,6 @@
 /target/
 
 /dist/
+/.amplify/
+/.secrets/
+/amplify.local.json

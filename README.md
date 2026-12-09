@@ -4,7 +4,18 @@ Aether contains the MuleNet [shared Rust core](core-rust/README.md), [blind rela
 
 ## Amplify Hosting
 
-The repository includes a build for the aggregate delivery audit dashboard. Connect the Aether repository and its `main` branch in Amplify Hosting and use the repository-root [build specification](amplify.yml). It runs Python 3, requires no package installs, and publishes the four named files under `dist/`. The [custom HTTP headers](customHttp.yml) apply to the static site.
+The repository includes an [Amplify Gen 3 configuration](amplify.jsonc) for the aggregate delivery audit dashboard. It builds the frontend with Python 3 and publishes only `dist/`. The preview requires AWS CLI v2 with `amplifygen3`, Node.js 24 or later, and an authenticated AWS profile with Amplify permissions.
+
+```sh
+aws amplifygen3 help
+aws sts get-caller-identity
+aws amplifygen3 create --name aether
+aws amplifygen3 deploy
+```
+
+Run `create` only when the target AWS account and region do not already have the intended Aether app. Sign in using `aws login` or `aws sso login` if the identity check fails. To use the AWS Amplify agent skill, run `aws agent-toolkit add-skill --skill-name aws-amplify` and restart the compatible agent. The default deployment target is `preview`.
+
+The repository also supports Git-connected Amplify Hosting with the root [build specification](amplify.yml) and [custom HTTP headers](customHttp.yml).
 
 Preview the same artifact locally:
 
