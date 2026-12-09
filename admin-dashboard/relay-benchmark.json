@@ -1,0 +1,40 @@
+{
+  "text_sized": {
+    "trials": 80,
+    "packets_per_batch": 1,
+    "synthetic_payload_bytes_per_packet": 128,
+    "upload": {
+      "http_p50_ms": 0.289,
+      "http_p95_ms": 0.95,
+      "batch_mib_per_second": 0.39,
+      "redis_evalsha_calls": 80,
+      "redis_mean_script_ms": 0.036
+    },
+    "download": {
+      "http_p50_ms": 0.202,
+      "http_p95_ms": 0.658,
+      "batch_mib_per_second": 0.7,
+      "redis_evalsha_calls": 80,
+      "redis_mean_script_ms": 0.051
+    }
+  },
+  "image_sized": {
+    "trials": 80,
+    "packets_per_batch": 64,
+    "synthetic_payload_bytes_per_packet": 2048,
+    "upload": {
+      "http_p50_ms": 1.684,
+      "http_p95_ms": 3.055,
+      "batch_mib_per_second": 50.47,
+      "redis_evalsha_calls": 80,
+      "redis_mean_script_ms": 1.401
+    },
+    "download": {
+      "http_p50_ms": 0.754,
+      "http_p95_ms": 1.233,
+      "batch_mib_per_second": 102.6,
+      "redis_evalsha_calls": 80,
+      "redis_mean_script_ms": 0.43
+    }
+  }
+}

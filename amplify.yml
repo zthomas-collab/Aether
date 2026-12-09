@@ -1,0 +1,13 @@
+version: 1
+frontend:
+  phases:
+    build:
+      commands:
+        - python3 admin-dashboard/build_static.py
+  artifacts:
+    baseDirectory: dist
+    files:
+      - index.html
+      - style.css
+      - dashboard.js
+      - benchmark.json

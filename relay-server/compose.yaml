@@ -1,0 +1,25 @@
+services:
+  relay:
+    build:
+      context: ..
+      dockerfile: relay-server/Dockerfile
+    environment:
+      MULENET_BIND: 0.0.0.0:3000
+      REDIS_URL: redis://redis:6379/
+    ports:
+      - "127.0.0.1:${MULENET_PORT:-3000}:3000"
+    depends_on:
+      redis:
+        condition: service_healthy
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+volumes:
+  redis-data:
