@@ -1,4 +1,4 @@
-# MuleNet local admin console
+# Aether local admin console
 
 Run from the repository root with Python 3.10 or newer.
 

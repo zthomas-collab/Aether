@@ -31,12 +31,12 @@ def page(title, body, body_class="", script=False):
     javascript = '<script src="/dashboard.js" defer></script>' if script else ""
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{escape(title)} | MuleNet</title><link rel="stylesheet" href="/style.css">{javascript}</head>
+<title>{escape(title)} | Aether</title><link rel="stylesheet" href="/style.css">{javascript}</head>
 <body class="{body_class}">{body}</body></html>"""
 
 
 def brand(label="ADMIN CONSOLE"):
-    return f'<div class="brand"><span class="brand-mark">{icon("mark")}</span><span>MuleNet<small>{escape(label)}</small></span></div>'
+    return f'<div class="brand"><span class="brand-mark">{icon("mark")}</span><span>Aether<small>{escape(label)}</small></span></div>'
 
 
 def pill(label, tone):
@@ -57,12 +57,12 @@ def login(csrf, error=""):
     notice = f'<p class="form-error" role="alert">{escape(error)}</p>' if error else ""
     return page("Admin sign-in", f"""
 <main class="login-shell">
-  <section class="login-brand" aria-label="MuleNet Admin Console">
+  <section class="login-brand" aria-label="Aether Admin Console">
     {brand()}
     <div class="login-art">{radar()}<span class="art-lock">{icon("lock")}</span></div>
     <div class="login-intro">
       <p class="eyebrow">LOCAL OPERATIONS</p>
-      <h1>MuleNet diagnostics</h1>
+      <h1>Aether diagnostics</h1>
       <p>View relay health, benchmark results, and device test coverage from this machine.</p>
     </div>
   </section>
@@ -162,7 +162,7 @@ def dashboard(data, health=None, csrf=None):
       <section class="hero" aria-labelledby="overview-title">
         {radar()}
         <div class="hero-content">
-          <p class="eyebrow">MULENET OPERATIONS</p>
+          <p class="eyebrow">AETHER OPERATIONS</p>
           <h1 id="overview-title">Network overview</h1>
           <p class="hero-description">Delivery benchmarks and device test coverage.</p>
           <div class="hero-status">{health_label}<span>{escape(detail)}</span></div>
@@ -179,7 +179,7 @@ def dashboard(data, health=None, csrf=None):
       <section class="panel relay-panel" id="relay" aria-labelledby="relay-heading">
         <div class="panel-header">
           <div><h2 id="relay-heading">Relay performance</h2><p>Recorded loopback benchmarks · {text["trials"]} requests per workload and operation</p></div>
-          <a class="button secondary" href="/benchmark.json" download="mulenet-relay-benchmark.json">{icon("download")} Export benchmark</a>
+          <a class="button secondary" href="/benchmark.json" download="aether-relay-benchmark.json">{icon("download")} Export benchmark</a>
         </div>
         <div class="table-wrap" tabindex="0" role="region" aria-label="Relay benchmark table">
           <table><thead><tr><th scope="col">Workload</th><th scope="col">Upload p50</th><th scope="col">Upload p95</th>
@@ -195,7 +195,7 @@ def dashboard(data, health=None, csrf=None):
           <div class="queue-chart">
             <div class="chart-label"><span>Before indexing</span><strong>32.81 ms</strong></div>
             <div class="bar-track"><span class="bar baseline"></span></div>
-            <div class="chart-label"><span>With index</span><strong class="mint">1.40 ms</strong></div>
+            <div class="chart-label"><span>With index</span><strong class="accent">1.40 ms</strong></div>
             <div class="bar-track"><span class="bar current"></span></div>
             <p>Median selection time for the same upload batch.</p>
           </div>

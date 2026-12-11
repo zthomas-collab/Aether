@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Loopback-only, read-only MuleNet operations dashboard."""
+"""Loopback-only, read-only Aether operations dashboard."""
 
 import argparse
 from collections import deque
@@ -23,8 +23,8 @@ ROOT = Path(__file__).resolve().parent
 SESSION_AGE = 1800
 LOGIN_WINDOW = 60
 LOGIN_ATTEMPTS = 8
-COOKIE_NAME = "mulenet_admin"
-LOGIN_COOKIE = "mulenet_login"
+COOKIE_NAME = "aether_admin"
+LOGIN_COOKIE = "aether_login"
 POLICY = (
     "default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; "
     "form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
@@ -183,7 +183,7 @@ class Request(BaseHTTPRequestHandler):
         elif self.path == "/benchmark.json":
             self.reply(
                 200, json.dumps(self.server.benchmark, indent=2) + "\n",
-                [("Content-Disposition", 'attachment; filename="mulenet-relay-benchmark.json"')],
+                [("Content-Disposition", 'attachment; filename="aether-relay-benchmark.json"')],
                 "application/json",
             )
         else:
@@ -240,7 +240,7 @@ def main():
     if not 12 <= len(password) <= 256:
         parser.error("password must contain 12–256 characters")
     with AdminServer(args.port, args.relay_port, password) as server:
-        print(f"MuleNet admin: {server.origin}", flush=True)
+        print(f"Aether admin: {server.origin}", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:
